@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_data_prep_means",
+  "source_file": "STAT6250-02_s17-team-1_project1_data_preparation.sas",
+  "source_blob_sha": "0859de78479248ccc57f99487c559b02bd98ef21",
+  "source_commit": "b9d5ceef6dd9aaac28660618ec15bf940368efd1",
+  "notes": "Builds the team's HospInfo_analytic_file (KEEP/RETAIN) from the raw hospital dataset, then computes mean overall rating by Hospital_Ownership and by State (PROC MEANS + PROC SORT), matching the original script's two summary blocks. The original PROC HTTP + PROC IMPORT (xls) download of the CMS Hospital General Information dataset was replaced with 12 rows of inline DATALINES built from the real column names/category values documented in the script's header comment and confirmed against the committed HospInfo-Updated.xls (public CMS hospital-level data, no patient-level content) -- same schema, synthetic values."
+}

@@ -1,0 +1,104 @@
+* Adapted from STAT6250-02_s17-team-1_project1_data_analysis_by_RL.sas (team-1_project1).
+  Original script %included the team's data-preparation file (which downloads the CMS
+  Hospital General Information dataset over HTTP) to build HospInfo_analytic_file_temp1
+  (a copy of the analytic file, sorted several ways), then ran the PROC SUMMARY / PROC FREQ
+  research questions below. The %include + HTTP download is replaced with the same small
+  inline sample used across this repo's bundles so the three research-question PROC steps
+  run unmodified against representative rows;
+;
+
+data HospInfo_raw;
+    infile datalines dsd dlm='|';
+    length Provider_ID $6 Hospital_Name $40 State $2 Hospital_Type $24
+           Hospital_Ownership $40 Mortality_comparison $30 Safety_comparison $30
+           Readmission_comparison $30 Patient_experience_comparison $30
+           Effectiveness_comparison $30 Timeliness_comparison $30
+           Efficient_use_of_medical_imaging $30;
+    input Provider_ID $ Hospital_Name $ State $ Hospital_Type $
+          Hospital_Ownership $ Hospital_overall_rating
+          Mortality_comparison $ Safety_comparison $
+          Readmission_comparison $ Patient_experience_comparison $
+          Effectiveness_comparison $ Timeliness_comparison $
+          Efficient_use_of_medical_imaging $;
+    datalines;
+010001|SOUTHEAST REGIONAL MEDICAL CTR|AL|Acute Care Hospitals|Government - Hospital District or Authority|3|Same as the National average|Below the National average|Same as the National average|Below the National average|Same as the National average|Same as the National average|Same as the National average
+010002|MARSHALL COUNTY HOSPITAL|AL|Acute Care Hospitals|Voluntary non-profit - Private|4|Above the National average|Same as the National average|Above the National average|Same as the National average|Above the National average|Same as the National average|Same as the National average
+010003|CRENSHAW COMMUNITY HOSPITAL|AL|Critical Access Hospitals|Proprietary|2|Below the National average|Below the National average|Same as the National average|Below the National average|Below the National average|Same as the National average|Not Available
+010004|ST VINCENTS EAST|AL|Acute Care Hospitals|Voluntary non-profit - Church|5|Above the National average|Above the National average|Above the National average|Above the National average|Above the National average|Above the National average|Same as the National average
+010005|DEKALB REGIONAL MEDICAL CTR|AL|Acute Care Hospitals|Government - State|3|Same as the National average|Same as the National average|Same as the National average|Same as the National average|Same as the National average|Same as the National average|Same as the National average
+340001|HACKENSACK UNIVERSITY MED CTR|NJ|Acute Care Hospitals|Voluntary non-profit - Other|4|Above the National average|Same as the National average|Above the National average|Above the National average|Above the National average|Same as the National average|Above the National average
+340002|JERSEY SHORE MEDICAL CENTER|NJ|Acute Care Hospitals|Government - Local|2|Below the National average|Below the National average|Below the National average|Below the National average|Below the National average|Below the National average|Same as the National average
+330001|NYU LANGONE MEDICAL CENTER|NY|Acute Care Hospitals|Voluntary non-profit - Private|5|Above the National average|Above the National average|Above the National average|Above the National average|Above the National average|Above the National average|Above the National average
+330002|ROCHESTER GENERAL HOSPITAL|NY|Critical Access Hospitals|Government - Federal|3|Same as the National average|Not Available|Same as the National average|Same as the National average|Same as the National average|Not Available|Not Available
+330003|BUFFALO COMMUNITY HOSPITAL|NY|Acute Care Hospitals|Proprietary|1|Below the National average|Below the National average|Below the National average|Below the National average|Below the National average|Below the National average|Below the National average
+300001|ATLANTA REGIONAL MEDICAL CTR|GA|Acute Care Hospitals|Voluntary non-profit - Church|4|Above the National average|Above the National average|Same as the National average|Above the National average|Above the National average|Above the National average|Same as the National average
+300002|SAVANNAH MEMORIAL HOSPITAL|GA|Acute Care Hospitals|Government - Hospital District or Authority|3|Same as the National average|Same as the National average|Same as the National average|Below the National average|Same as the National average|Same as the National average|Same as the National average
+;
+run;
+
+data HospInfo_analytic_file_temp1;
+    set HospInfo_raw;
+run;
+
+title1
+'Research Question: Which state has the lowest average hospitals overall ratings?'
+;
+
+title2
+'Rationales: It helps us understand that which state needs improve their overall hospitals experience.'
+;
+
+*
+Methodology: Use PRINT SUMMARY to print the average overall ratings of each state.
+;
+proc summary data=HospInfo_analytic_file_temp1
+    print;
+	var Hospital_overall_rating;
+	class State;
+	output out=HospInfo_analytic_file_temp2
+	    mean=AvgRating;
+run;
+title;
+footnote;
+
+
+title1
+'Research Question: What type of hospitals have the most "below the national average" patient experience ratings?'
+;
+
+title2
+'Rationales: Patient experience is one of the most points that people cares about, so it tells us what type of hospitals needs improve their patient experience.'
+;
+
+*
+Methodology: Use WHERE to find the hospitals which have "below the average"
+rating, and use FREQ to find which type of hospitals have the most numbers
+of this rating.
+;
+proc freq data=HospInfo_analytic_file_temp1;
+    where Patient_experience_comparison='Below the National average';
+	tables Hospital_Type;
+run;
+title;
+footnote;
+
+
+title1
+'Research Question: Which hospital Ownership has the most "below the national average" effectiveness of care ratings?'
+;
+
+title2
+'Rationales: Effectiveness of care is one of the most points that people cares about, so it tells us what ownership type of hospitals needs improve their effectiveness of care.'
+;
+
+*
+Methodology: Use WHERE to find the hospitals which have "below the average"
+rating, and use FREQ to find which type of hospitals have the most numbers
+of this rating.
+;
+proc freq data=HospInfo_analytic_file_temp1;
+    where Effectiveness_comparison='Below the National average';
+	tables Hospital_Ownership;
+run;
+title;
+footnote;

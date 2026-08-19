@@ -1,0 +1,21 @@
+
+                      Hospital_Ownership  Hospital_overall_rating  _FREQ_
+----------------------------------------  -----------------------  ------
+Voluntary non-profit - Church                                 4.5       2
+Voluntary non-profit - Private                                4.5       2
+Voluntary non-profit - Other                                    4       1
+                                                             3.25      12
+Government - Federal                                            3       1
+Government - Hospital District or Author                        3       2
+Government - State                                              3       1
+Government - Local                                              2       1
+Proprietary                                                   1.5       2
+
+State  Hospital_overall_rating  _FREQ_
+-----  -----------------------  ------
+GA                         3.5       2
+AL                         3.4       5
+                          3.25      12
+NJ                           3       2
+NY                           3       3
+

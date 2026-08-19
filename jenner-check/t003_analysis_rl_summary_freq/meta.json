@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_analysis_rl_summary_freq",
+  "source_file": "STAT6250-02_s17-team-1_project1_data_analysis_by_RL.sas",
+  "source_blob_sha": "1f88d6c1e93232b23b3797f2bc1176e61f68cab5",
+  "source_commit": "b9d5ceef6dd9aaac28660618ec15bf940368efd1",
+  "notes": "Runs RL's three research-question PROC steps unmodified: PROC SUMMARY (print) of mean overall rating by State, PROC FREQ of Hospital_Type where Patient_experience_comparison is below average, and PROC FREQ of Hospital_Ownership where Effectiveness_comparison is below average. The original %include of the team's data-preparation file (itself a PROC HTTP download) was replaced with the same inline synthetic HospInfo_raw used in t001/t002, set directly into HospInfo_analytic_file_temp1 the way RL's own script does."
+}

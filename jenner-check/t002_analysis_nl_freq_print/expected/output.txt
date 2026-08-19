@@ -1,0 +1,39 @@
+              Research Question: Which Hospital Ownership Type has the highest average of overall rating?
+                        Rationale: This could let us determine which type of hospital is better.
+
+
+                      Hospital_Ownership  Hospital_overall_rating
+----------------------------------------  -----------------------
+                                                             3.25
+Government - Federal                                            3
+Government - Hospital District or Author                        3
+Government - Local                                              2
+Government - State                                              3
+Proprietary                                                   1.5
+Voluntary non-profit - Church                                 4.5
+Voluntary non-profit - Other                                    4
+Voluntary non-profit - Private                                4.5
+
+             Research Question: How many hospitals have a below the national average rating for mortality?
+              Rationale: This would allow us to how well hospitals are doing with keeping patients alive.
+
+                                                   The FREQ Procedure
+
+                                                          Cumulative    Cumulative
+Mortality_comparison            Frequency    Percent     Frequency      Percent
+-------------------------------------------------------------------------------------
+Above the National average              5     41.67            5        41.67
+Below the National average              3     25.00            8        66.67
+Same as the National average            4     33.33           12       100.00
+                  Research Question: Which State has the highest average overall rating of hospitals?
+Rationale: If we compare this to state population size, we might be able to find out if population hasan effect on the effectiveness of a hospital.
+
+
+State  Hospital_overall_rating
+-----  -----------------------
+                          3.25
+AL                         3.4
+GA                         3.5
+NJ                           3
+NY                           3
+

@@ -1,0 +1,53 @@
+NOTE: Option OBS changed to 100.
+NOTE: DATA HospInfo_raw
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: Read 12 rows from DATALINES.
+NOTE: Wrote HospInfo_raw (12 rows, 13 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=HospInfo_raw
+
+NOTE: Read 12 rows from HospInfo_raw.
+NOTE: Wrote _null_ (12 rows, 13 columns).
+NOTE: PROC SORT statement used.
+NOTE: DATA HospInfo_analytic_file
+
+
+NOTE: Read 12 rows from HospInfo_raw.
+NOTE: Wrote HospInfo_analytic_file (12 rows, 13 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: Output dataset HospInfo_analytic_file_temp has 9 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+NOTE: PROC SORT data=HospInfo_analytic_file_temp
+
+NOTE: Read 9 rows from HospInfo_analytic_file_temp.
+NOTE: Wrote HospInfo_analytic_file_temp (9 rows, 5 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC PRINT data=HospInfo_analytic_file_temp
+
+NOTE: PROC PRINT completed: 9 observations printed, 2 variables
+NOTE: DATA HospInfo_analytic_file2
+
+
+NOTE: Read 12 rows from HospInfo_analytic_file.
+NOTE: Wrote HospInfo_analytic_file2 (12 rows, 13 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: Output dataset HospInfo_analytic_file_temp2 has 5 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+NOTE: PROC SORT data=HospInfo_analytic_file_temp2
+
+NOTE: Read 5 rows from HospInfo_analytic_file_temp2.
+NOTE: Wrote HospInfo_analytic_file_temp2 (5 rows, 5 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC PRINT data=HospInfo_analytic_file_temp2
+
+NOTE: PROC PRINT completed: 5 observations printed, 2 variables
