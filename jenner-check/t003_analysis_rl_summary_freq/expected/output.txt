@@ -1,0 +1,36 @@
+                    Research Question: Which state has the lowest average hospitals overall ratings?
+         Rationales: It helps us understand that which state needs improve their overall hospitals experience.
+
+                                                  The MEANS Procedure
+
+                                      Analysis Variable : Hospital_overall_rating
+
+                              N
+        State               Obs              N           Mean        Std Dev        Minimum        Maximum
+        --------------------------------------------------------------------------------------------------
+        AL                    5              5      3.4000000      1.1401754      2.0000000      5.0000000
+        GA                    2              2      3.5000000      0.7071068      3.0000000      4.0000000
+        NJ                    2              2      3.0000000      1.4142136      2.0000000      4.0000000
+        NY                    3              3      3.0000000      2.0000000      1.0000000      5.0000000
+        --------------------------------------------------------------------------------------------------
+
+    Research Question: What type of hospitals have the most "below the national average" patient experience ratings?
+Rationales: Patient experience is one of the most points that people cares about, so it tells us what type of hospitals needs improve their patient experience.
+
+                                                   The FREQ Procedure
+
+                                                      Cumulative    Cumulative
+Hospital_Type               Frequency    Percent     Frequency      Percent
+---------------------------------------------------------------------------------
+Acute Care Hospitals                4     80.00            4        80.00
+Critical Access Hospital            1     20.00            5       100.00
+  Research Question: Which hospital Ownership has the most "below the national average" effectiveness of care ratings?
+Rationales: Effectiveness of care is one of the most points that people cares about, so it tells us what ownership type of hospitals needs improve their effectiveness of care.
+
+                                                   The FREQ Procedure
+
+                                                Cumulative    Cumulative
+Hospital_Ownership    Frequency    Percent     Frequency      Percent
+---------------------------------------------------------------------------
+Government - Local            1     33.33            1        33.33
+Proprietary                   2     66.67            3       100.00

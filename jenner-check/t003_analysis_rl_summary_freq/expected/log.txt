@@ -1,0 +1,31 @@
+NOTE: Option OBS changed to 100.
+NOTE: DATA HospInfo_raw
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: Read 12 rows from DATALINES.
+NOTE: Wrote HospInfo_raw (12 rows, 13 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA HospInfo_analytic_file_temp1
+
+
+NOTE: Read 12 rows from HospInfo_raw.
+NOTE: Wrote HospInfo_analytic_file_temp1 (12 rows, 13 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: Option TITLE changed to Research Question: Which state has the lowest average hospitals overall ratings?.
+NOTE: Option TITLE2 changed to Rationales: It helps us understand that which state needs improve their overall hospitals experience..
+NOTE: PROC MEANS
+NOTE: Output dataset HospInfo_analytic_file_temp2 has 5 observations and 4 variables.
+NOTE: PROC MEANS statement used.
+NOTE: Option TITLE changed to Research Question: What type of hospitals have the most "below the national average" patient experience ratings?.
+NOTE: Option TITLE2 changed to Rationales: Patient experience is one of the most points that people cares about, so it tells us what type of hospitals needs improve their patient experience..
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: Option TITLE changed to Research Question: Which hospital Ownership has the most "below the national average" effectiveness of care ratings?.
+NOTE: Option TITLE2 changed to Rationales: Effectiveness of care is one of the most points that people cares about, so it tells us what ownership type of hospitals needs improve their effectiveness of care..
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.

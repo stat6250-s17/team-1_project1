@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_analysis_nl_freq_print",
+  "source_file": "STAT6250-02_s17-team-1_project1_data_analysis_by_NL.sas",
+  "source_blob_sha": "8002228752fab6056cceeedf25aafb69ef567c96",
+  "source_commit": "b9d5ceef6dd9aaac28660618ec15bf940368efd1",
+  "notes": "Runs NL's three research-question PROC steps unmodified: PROC PRINT of mean overall rating by Hospital_Ownership, PROC FREQ of Mortality_comparison, and PROC PRINT of mean overall rating by State. The original %include of the team's data-preparation file (itself a PROC HTTP download) was replaced with the same inline synthetic HospInfo_raw used in t001, plus the two small PROC MEANS steps NL's analysis reads from (HospInfo_analytic_file_temp, HospInfo_analytic_file_temp2)."
+}
